@@ -1,6 +1,6 @@
 # micro:bit lessons
 
-MakeCode learning materials for children aged 8–12. Weekly lessons and cumulative homework are separate. Repository and agent documentation is in English. All six existing weeks and the cumulative homework pack include their README and instructor guide in both English and Turkish. New weekly lessons and review packs must provide the same bilingual documents. Task cards inside MakeCode source files include the same explanation in Turkish and English, with a task title, story, goal, rules, and tests.
+MakeCode learning materials for children aged 8–12. Weekly lessons and cumulative homework are separate. Repository and agent documentation is in English. Each week and the cumulative homework pack include their README and instructor guide in both English and Turkish. New weekly lessons and review packs must provide the same bilingual documents. Task cards inside MakeCode source files include the same explanation in Turkish and English, with a task title, story, goal, rules, and tests.
 
 ## Weekly lessons
 
@@ -12,6 +12,7 @@ MakeCode learning materials for children aged 8–12. Weekly lessons and cumulat
 | [4 — Repetition workshop](haftalar/hafta-04-tekrar-atolyesi/README.md) | Fixed-count `for`, then `for` with `if/else` | Five core tasks and task 6 as homework. | [Türkçe](haftalar/hafta-04-tekrar-atolyesi/README.tr.md) |
 | [5 — The robot's memory](haftalar/hafta-05-robotun-hafizasi/README.md) | One numeric variable: store, increase, reset, then combine with familiar `for` and `if/else` | Five core tasks with supplied pieces and task 6 as independent homework. | [Türkçe](haftalar/hafta-05-robotun-hafizasi/README.tr.md) |
 | [6 — Chance machine](haftalar/hafta-06-sans-makinesi/README.md) | Random integers, remembering one result, then familiar `if/else` and `for` | Five core tasks with supplied pieces and task 6 as independent homework. | [Türkçe](haftalar/hafta-06-sans-makinesi/README.tr.md) |
+| [7 — PIKO's chance sign](haftalar/hafta-07-sans-tabelasi/README.md) | Position a paper pointer with one servo, then direct it using the stored die result | Five block puzzles, one independent homework task, and illustrated wiring and assembly guides. | [Türkçe](haftalar/hafta-07-sans-tabelasi/README.tr.md) |
 
 New weekly lessons follow the **five core tasks + one homework task** format. The smaller introductory weeks have not been expanded or presented as newly completed six-task lessons.
 

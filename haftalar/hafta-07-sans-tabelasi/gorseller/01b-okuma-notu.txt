@@ -1,0 +1,25 @@
+01b · Masadaki parçaları tanı
+
+01b-masa-gorunumu.png üzerindeki turuncu kabloyu micro:bit'in P0 halkasından
+itibaren takip et. Servo fişinde bu kablonun karşısına yanlışlıkla “+”
+yazılmış. Turuncuyla çizilen hattın görevi sinyal taşımaktır. Kabloları
+bağlarken 01-baglanti.png şemasını ve kendi servonun uç işaretlerini kullan.
+
+  P0             → servo sinyal girişi (S)
+  Harici artı    → yalnızca servo besleme girişi (V+)
+  Harici eksi    → hem servo GND hem micro:bit GND
+
+USB kartı besler. Bu kurulumda kartın 3V halkası boş kalır.
+
+01b · Identify the parts on the workbench
+
+Trace the orange line from the micro:bit P0 ring in 01b-masa-gorunumu.png.
+The servo plug has an extra “+” beside this line. The orange line carries
+the control signal. When wiring, follow 01-baglanti.png and the pin markings
+for your servo model.
+
+  P0                 → servo signal input (S)
+  External positive  → servo power input (V+) only
+  External negative  → both servo GND and micro:bit GND
+
+USB powers the board. Leave the board's 3V ring unused in this setup.
