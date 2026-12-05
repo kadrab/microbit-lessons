@@ -1,0 +1,63 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PİKO’nun Sera Fanı / PIKO’s Greenhouse Fan</title><style>
+*{box-sizing:border-box} body{margin:0;background:#f5f4ed;color:#172f2c;font:17px/1.55 system-ui,sans-serif} main{max-width:1080px;margin:auto;padding:20px clamp(16px,4vw,54px) 45px} .languages,nav,.controls{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center} .languages{justify-content:flex-end} a{color:#175c50;text-underline-offset:.15em} header{max-width:800px} .edition{font-weight:650;color:#34675d} h1{font-size:clamp(2.3rem,6vw,4.25rem);line-height:1.03;margin:.25em 0} h2{line-height:1.15;font-size:clamp(1.45rem,3vw,2rem)} nav a,button,.languages a{padding:.4em .9em;border:1px solid #34705e;border-radius:.4em;color:#164537;background:white;font:inherit;cursor:pointer} nav a,.languages a{text-decoration:none} a:focus-visible,button:focus-visible{outline:3px solid #cb5418;outline-offset:3px} aside{background:#f8eacc;border-left:5px solid #aa7226;padding:.85em 1em;margin:1.5em 0} section{margin:2.2rem 0}.pair{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem;align-items:start}.drawing{display:block}.drawing img{display:block;width:100%;height:auto;border-radius:.4em}ol{list-style:none;padding:0;margin:0}li+li{border-top:1px solid #c7d7ca;padding-top:.65rem}li p{margin:.2em 0 .7em}.lab{background:#dfede2;padding:clamp(14px,3vw,28px);border-radius:.5em}.lab h2{margin-top:0}.trace{background:white;border:1px solid #abbeaf;padding:.75em;min-height:3em;font-variant-numeric:tabular-nums}footer{border-top:1px solid #bac8bc;padding-top:1rem} [hidden]{display:none!important}@media(max-width:720px){.pair{grid-template-columns:1fr}main{padding-top:12px}}@media print{.languages,nav,.controls{display:none}body{background:white;font-size:11pt}main{padding:0}.lab,section,li{break-inside:avoid}.drawing img{max-height:90mm;object-fit:contain}.pair{grid-template-columns:1.4fr 1fr}}
+</style></head><body><main><div class="languages"><a href="#tr" hreflang="tr">Türkçe</a><a href="#en" hreflang="en">English</a></div><article id="page-tr" lang="tr" >
+    <header><p class="edition">micro:bit atölyesi / 8. hafta</p>
+    <h1>PİKO’nun Sera Fanı</h1>
+    <p>Biriniz kabloyu ya da bloğu izlesin. Diğeriniz fanın bir sonraki hareketini tahmin etsin. Her görevde yer değiştirin. Çizime dokunarak büyütebilirsiniz.</p></header>
+    <nav aria-label="Masa adımları"><a href="#motor-tr">Motor</a><a href="#sensor-tr">Sensör</a><a href="#karar-tr">İki sınır</a></nav>
+    <aside>İlk çalışmada yalnızca USB takılıyken düzelttiğiniz 01’i karta yükleyin. Kabloları bağlamak için USB’yi çıkarın, AA pili yuvasından alın. Motoru sabitleyin ve ellerinizi pervaneden uzak tutun. Küçük çocuklar kodu düzenlerken bağlantıları ve çalıştırmayı yetişkin üstlensin.</aside>
+    <section id="motor-tr"><h2>Fanın güç yolu</h2><div class="pair"><a class="drawing" href="gorseller/01-motor.png" aria-label="Masa 1. USB ile beslenen micro:bit, röle ve ayrı AA pil devresindeki motor"><img loading="lazy" src="gorseller/01-motor.png" alt="Masa 1. USB ile beslenen micro:bit, röle ve ayrı AA pil devresindeki motor"></a><ol><li><b>01 · Fan provası</b><p>A’ya basınca fan hemen çalışsın, bir saniye sonra dursun. Beklemeyi nereye koyarsın?</p></li></ol></div></section><section id="sensor-tr"><h2>Serayı ölç</h2><div class="pair"><a class="drawing" href="gorseller/02-sera-duzenegi.png" aria-label="Masa 2. Sıcaklık sensörü P1’de, röle girişi P0’da ve motor kendi pil devresinde"><img loading="lazy" src="gorseller/02-sera-duzenegi.png" alt="Masa 2. Sıcaklık sensörü P1’de, röle girişi P0’da ve motor kendi pil devresinde"></a><ol><li><b>02 · Ölçümü hatırla</b><p>A yeni bir ölçüm alıp göstersin. B defterdeki son sayıyı göstersin. Sensörü ısıtıp yalnız B’ye basarsan sayı değişir mi?</p></li><li><b>03 · Sıcak mı?</b><p>Açılışta odadan bir örnek al. A’ya basınca yeni sayıyı göster. Açılıştan en az 20 birim yüksekse ✓, aksi halde × göster. Fan kapalı kalsın.</p></li><li><b>04 · Beş nöbet</b><p>A ile beş turluk nöbet başlat. Her tur yeniden ölç. Üst sınıra ulaşınca fanı aç, altındaysa kapat. Her karardan sonra bir saniye bekle. Nöbet bitince fanı durdur.</p></li></ol></div></section><section id="karar-tr"><h2>Kararını dene</h2><div class="pair"><a class="drawing" href="gorseller/03-karar-haritasi.png" aria-label="Karar haritası. Üst ve alt sınır ile aynı ölçümde iki olası fan durumu"><img loading="lazy" src="gorseller/03-karar-haritasi.png" alt="Karar haritası. Üst ve alt sınır ile aynı ölçümde iki olası fan durumu"></a><ol><li><b>05 · Kararsız fan</b><p>Yine beş tur nöbet tut. Bu kez iki sınır var. Üst sınıra ulaşınca aç, alt sınıra inince kapat, arada son durumu koru. Beşinci bekleme sonunda fanı durdur.</p></li><li><b>06 · Sera bekçisi</b><p>Serayı kendi başına yönet. İki sınırlı nöbet düğmeye basılmadan sürsün. A son ölçümü, B açılış ölçümünü göstersin.</p></li></ol></div></section><section class="lab"><h2>515 geldiğinde fan ne yapar?</h2>
+    <p>Bu masa denemesinde referans 500, üst sınır 520 ve alt sınır 510. Fan kapalı başlar. Önce tahmin et. Sonra bir ölçüm seç ve fanın durumunu oku.</p>
+    <div class="controls" role="group" aria-label="Ölçüm seç">
+    <button type="button" data-sample="510">510</button><button type="button" data-sample="515">515</button><button type="button" data-sample="519">519</button><button type="button" data-sample="520">520</button>
+    <button type="button" data-reset>Baştan başlat</button></div>
+    <p class="trace" aria-live="polite" data-trace>Başlangıç · Fan kapalı</p>
+    <p>Bir arkadaşın ilk 515’te fanı kapalı, ikinci 515’te açık bırakacak bir ölçüm dizisi seçebilir mi?</p></section>
+    <footer>Görevleri açmak için · ZIP’i çıkarın. Numaralı .js dosyasını açıp tüm metni MakeCode → JavaScript alanına yapıştırın. Bloklar’a geçin. İlk beş görev için ekrandaki parçalar yeter. Altıncıyı kendiniz kurun. <a href="https://makecode.microbit.org/?lang=tr">MakeCode ↗</a></footer>
+    </article><article id="page-en" lang="en" hidden>
+    <header><p class="edition">micro:bit workshop / week 8</p>
+    <h1>PIKO’s Greenhouse Fan</h1>
+    <p>One partner traces a wire or block. The other predicts what the fan will do next. Swap roles each task. Open any diagram to view it full size.</p></header>
+    <nav aria-label="Bench steps"><a href="#motor-en">Motor</a><a href="#sensor-en">Sensor</a><a href="#karar-en">Two boundaries</a></nav>
+    <aside>For the first run, load your corrected 01 with only USB attached. Unplug USB and remove the AA cell while wiring. Secure the motor and keep hands clear of the propeller. With younger children, have an adult wire and operate the hardware while the children program.</aside>
+    <section id="motor-en"><h2>Power the fan</h2><div class="pair"><a class="drawing" href="gorseller/01-motor.png" aria-label="Bench 1. USB-powered micro:bit, relay and motor in its own AA circuit"><img loading="lazy" src="gorseller/01-motor.png" alt="Bench 1. USB-powered micro:bit, relay and motor in its own AA circuit"></a><ol><li><b>01 · Fan rehearsal</b><p>Make A start the fan immediately and stop it one second later. Where does the pause belong?</p></li></ol></div></section><section id="sensor-en"><h2>Measure the greenhouse</h2><div class="pair"><a class="drawing" href="gorseller/02-sera-duzenegi.png" aria-label="Bench 2. Temperature sensor on P1, relay input on P0 and motor in its own battery circuit"><img loading="lazy" src="gorseller/02-sera-duzenegi.png" alt="Bench 2. Temperature sensor on P1, relay input on P0 and motor in its own battery circuit"></a><ol><li><b>02 · Remember the reading</b><p>A takes and shows a fresh reading. B shows the last number in the notebook. If you warm the sensor and press only B, will the number change?</p></li><li><b>03 · Is it warm?</b><p>Take a room sample at startup. On A, show a fresh value. Show ✓ when it is at least 20 units above startup, or × otherwise. Keep the fan off.</p></li><li><b>04 · Five watches</b><p>Tap A for five rounds. Read afresh each round. Turn on at or above the upper boundary, off below it. Wait one second after each decision. Stop the fan when the watch ends.</p></li></ol></div></section><section id="karar-en"><h2>Test your decision</h2><div class="pair"><a class="drawing" href="gorseller/03-karar-haritasi.png" aria-label="Decision map. Upper and lower boundaries and two possible fan states at the same reading"><img loading="lazy" src="gorseller/03-karar-haritasi.png" alt="Decision map. Upper and lower boundaries and two possible fan states at the same reading"></a><ol><li><b>05 · The indecisive fan</b><p>Keep watch for five rounds again. Now use two boundaries. Turn on at the upper one, off at the lower one and keep the previous state in between. Stop the fan after the fifth wait.</p></li><li><b>06 · Greenhouse keeper</b><p>Run the greenhouse on your own. The two-boundary watch continues without a button press. A shows the last reading and B the startup reading.</p></li></ol></div></section><section class="lab"><h2>What happens at 515?</h2>
+    <p>On this practice bench the reference is 500, the upper boundary is 520 and the lower boundary is 510. The fan starts off. Predict what will happen, then choose a sample and read the fan state.</p>
+    <div class="controls" role="group" aria-label="Choose a reading">
+    <button type="button" data-sample="510">510</button><button type="button" data-sample="515">515</button><button type="button" data-sample="519">519</button><button type="button" data-sample="520">520</button>
+    <button type="button" data-reset>Start over</button></div>
+    <p class="trace" aria-live="polite" data-trace>Start · Fan off</p>
+    <p>Can your partner choose a sequence that leaves the fan off at the first 515 and on at the second 515?</p></section>
+    <footer>To open a task · Extract the ZIP. Open a numbered .js file and paste the complete text in MakeCode → JavaScript. Switch to Blocks. The first five tasks have all the pieces. Build the sixth yourself. <a href="https://makecode.microbit.org/?lang=en">MakeCode ↗</a></footer>
+    </article></main><script>
+const pages = document.querySelectorAll('article');
+function setLanguage() {
+    const fragment = location.hash.slice(1);
+    const language = fragment === 'en' || fragment.endsWith('-en') ? 'en' : 'tr';
+    document.documentElement.lang = language;
+    for (const page of pages) page.hidden = page.lang !== language;
+}
+setLanguage();
+window.addEventListener('hashchange', setLanguage);
+for (const page of pages) {
+    const tr = page.lang === 'tr';
+    const trace = page.querySelector('[data-trace]');
+    const start = trace.textContent;
+    let fanOn = false;
+    let trail = [];
+    page.querySelector('[data-reset]').addEventListener('click', () => {
+        fanOn = false;
+        trail = [];
+        trace.textContent = start;
+    });
+    for (const button of page.querySelectorAll('[data-sample]')) {
+        button.addEventListener('click', () => {
+            const sample = Number(button.dataset.sample);
+            if (sample >= 520) fanOn = true;
+            else if (sample <= 510) fanOn = false;
+            const state = fanOn ? (tr ? 'açık' : 'on') : (tr ? 'kapalı' : 'off');
+            trail.push(sample + ' → ' + state);
+            trace.textContent = trail.slice(-8).join('  ·  ');
+        });
+    }
+}
+</script></body></html>

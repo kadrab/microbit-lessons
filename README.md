@@ -13,6 +13,7 @@ MakeCode learning materials for children aged 8–12. Weekly lessons and cumulat
 | [5 — The robot's memory](haftalar/hafta-05-robotun-hafizasi/README.md) | One numeric variable: store, increase, reset, then combine with familiar `for` and `if/else` | Five core tasks with supplied pieces and task 6 as independent homework. | [Türkçe](haftalar/hafta-05-robotun-hafizasi/README.tr.md) |
 | [6 — Chance machine](haftalar/hafta-06-sans-makinesi/README.md) | Random integers, remembering one result, then familiar `if/else` and `for` | Five core tasks with supplied pieces and task 6 as independent homework. | [Türkçe](haftalar/hafta-06-sans-makinesi/README.tr.md) |
 | [7 — PIKO's chance sign](haftalar/hafta-07-sans-tabelasi/README.md) | Position a paper pointer with one servo, then direct it using the stored die result | Five block puzzles, one independent homework task, and illustrated wiring and assembly guides. | [Türkçe](haftalar/hafta-07-sans-tabelasi/README.tr.md) |
+| [8 — PIKO’s greenhouse fan](haftalar/hafta-08-sera-fani/README.md) | External analog input, a room reference, periodic sampling and two switching thresholds | Five block puzzles, independent fan-controller homework and an illustrated bench card. | [Türkçe](haftalar/hafta-08-sera-fani/README.tr.md) |
 
 New weekly lessons follow the **five core tasks + one homework task** format. The smaller introductory weeks have not been expanded or presented as newly completed six-task lessons.
 
@@ -22,7 +23,9 @@ After completing the preparation for weeks **4, 8, 12, and each later multiple o
 
 The [ten-level review pack](odevler/ilk-04-hafta-10-seviye/README.md) ([Türkçe](odevler/ilk-04-hafta-10-seviye/README.tr.md)) combines skills from the first four weeks. **It is not week 5.** The first nine levels provide the required pieces; level 10 is built independently.
 
-Keep that existing pack in place. Later packs use `odevler/hafta-AA-BB-10-seviye/`, for example `odevler/hafta-05-08-10-seviye/`, with the same bilingual documents and student/solution/package split. Reuse a pack already present for a block instead of creating duplicates.
+The [weeks 5–8 review pack](odevler/hafta-05-08-10-seviye/README.md) ([Türkçe](odevler/hafta-05-08-10-seviye/README.tr.md)) revisits variables, chance, servo positioning and the sensor-controlled fan in ten levels. Levels 01–09 provide the pieces and level 10 is independent.
+
+Later packs use `odevler/hafta-AA-BB-10-seviye/` with the same bilingual documents and student/solution/package split. Reuse a pack already present for a block instead of creating duplicates.
 
 ## Directory layout
 
