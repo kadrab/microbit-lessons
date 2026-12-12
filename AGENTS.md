@@ -8,9 +8,12 @@ This repository is the source of truth for the micro:bit / MakeCode lessons. Bef
 - Keep repository-level documentation, templates, and agent instructions in English. Every **new weekly lesson must include four complete documents**: `README.md` and `INSTRUCTOR.md` in English, plus `README.tr.md` and `INSTRUCTOR.tr.md` in Turkish. This weekly bilingual requirement supersedes the previous blanket English-only rule.
 - Keep both language versions equivalent and update them together. Each README must link to its counterpart and the instructor guide in the same language; each instructor guide must link to its counterpart. The Turkish versions must be complete documents, not summaries or placeholders. Existing weekly documents do not need retroactive translation unless the user requests it.
 - Write every `.js` and `.ts` task card in both Turkish and English, Turkish first. This applies to new weekly lessons, four-week review packs, and revisions of existing material, including additional exercises. Keep repository and agent prose in English; bilingual task-card examples are allowed.
+- Write concise, natural sentences in both languages. In the goal, describe the child's action, the device's response and the finish. Name the reference for comparisons, group technical settings under the rules and give a concrete trial for tricky cases.
+- Whenever a lesson or review pack uses an external circuit, provide a child-readable, bilingual wiring diagram for each distinct setup. Follow the [wiring diagram guide](agent/README.md#wiring-diagrams), show the diagrams at the relevant steps in both languages and include them in both ZIPs.
 - At the current learning stage, every **new weekly lesson contains exactly five core tasks and one homework task**: tasks 01–05 are classwork; task 06 is homework. This means six tasks in total, not six additional homework questions.
 - Increase difficulty gradually. Start with a familiar skill, introduce at most one new concept, and combine it with established concepts later. Do not add variables, custom functions, scoring systems, or hardware without a teaching reason agreed with the user.
 - Provide the required, deliberately misplaced blocks for tasks 01–05. The sixth task is an independent homework challenge using learned concepts; provide only the task comment unless the user requests starter materials.
+- For every guided weekly or review puzzle, start with a runnable, visibly unfinished arrangement. Test that a child-facing trial exposes a mistake and that the solution passes it using exactly the same pieces. Progress from one meaningful decision to several independent decisions as described in [the puzzle design guide](agent/README.md#designing-the-starting-blocks).
 - Existing introductory weeks retain their original smaller exercise sets. Do not claim missing activities have been created. Apply the five-plus-one format when generating or explicitly revising a weekly lesson.
 
 ## Review homework after every four weeks
@@ -33,6 +36,7 @@ INSTRUCTOR.md                 # English teaching instructions
 INSTRUCTOR.tr.md              # Turkish teaching instructions
 etkinlikler/                  # children: unfinished sources only
 cozumler/                     # adults: completed solutions only
+gorseller/                    # wiring diagrams for external circuits
 paketler/                     # current child and solution ZIPs
 verify_logic.cjs              # retain/add only when useful
 ```

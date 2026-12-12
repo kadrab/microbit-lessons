@@ -14,6 +14,9 @@ MakeCode learning materials for children aged 8–12. Weekly lessons and cumulat
 | [6 — Chance machine](haftalar/hafta-06-sans-makinesi/README.md) | Random integers, remembering one result, then familiar `if/else` and `for` | Five core tasks with supplied pieces and task 6 as independent homework. | [Türkçe](haftalar/hafta-06-sans-makinesi/README.tr.md) |
 | [7 — PIKO's chance sign](haftalar/hafta-07-sans-tabelasi/README.md) | Position a paper pointer with one servo, then direct it using the stored die result | Five block puzzles, one independent homework task, and illustrated wiring and assembly guides. | [Türkçe](haftalar/hafta-07-sans-tabelasi/README.tr.md) |
 | [8 — PIKO’s greenhouse fan](haftalar/hafta-08-sera-fani/README.md) | External analog input, a room reference, periodic sampling and two switching thresholds | Five block puzzles, independent fan-controller homework and an illustrated bench card. | [Türkçe](haftalar/hafta-08-sera-fani/README.tr.md) |
+| [9 — PIKO’s smart goal counter](haftalar/hafta-09-akilli-kale/README.md) | Trace power, P2 light input and P0 audio output. Remember a blocked goal to count each entry once. | Five block puzzles, independent rematch homework, four illustrations and an interactive bench card. | [Türkçe](haftalar/hafta-09-akilli-kale/README.tr.md) |
+
+The [plan for weeks 10–14](haftalar/hafta-09-akilli-kale/INSTRUCTOR.md#next-weeks) ([Türkçe](haftalar/hafta-09-akilli-kale/INSTRUCTOR.tr.md#sonraki-haftalar)) connects the wireless scoreboard to a project the children choose, prototype, test and present.
 
 New weekly lessons follow the **five core tasks + one homework task** format. The smaller introductory weeks have not been expanded or presented as newly completed six-task lessons.
 

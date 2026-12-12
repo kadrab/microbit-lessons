@@ -21,9 +21,15 @@ Use this outline for the lesson overview. Put detailed teaching prompts, hints, 
 | 05 | Classwork | Most demanding guided task | Ready blocks; move only |
 | 06 | Homework | Independently combine learned ideas | Task comment only, unless otherwise requested |
 
+Use the [starting-block progression](README.md#designing-the-starting-blocks) for the guided tasks. Plan what children must figure out and which trial will expose the initial mistake. The last guided puzzles should require at least two independent decisions.
+
 ## Files
 
 Add valid relative links to `etkinlikler/`, `cozumler/`, `paketler/`, the counterpart README, and the instructor guide in the same language. Student and solution ZIPs must be separate. Do not include solutions in the student package.
+
+## Circuit setup
+
+Include this section when children wire external components. Follow the [wiring diagram guide](README.md#wiring-diagrams). For each setup, place the bilingual drawing next to the tasks that use it. Show what connects where, how power and signals travel, and what children should observe when they try it. Check the rendered diagram against the hardware and program, then verify it opens offline from both ZIPs.
 
 ## Bilingual source task card
 
@@ -32,22 +38,24 @@ For every `.js` or `.ts` child source and matching solution, use the same leadin
 ```javascript
 /*
  * GÖREV 1 — ÜÇ KALP, BİR SELAM
- * HİKÂYE: PİKO arkadaşına üç kalp gönderip mesajını bitirmek istiyor.
- * HEDEF: A'ya kısa basıp bırak. Kalp üç kez yanıp sönsün.
- * Her kalpten sonra ekranı temizle ve 400 ms boş bırak.
- * Üçüncü kalpten sonra bir onay göster ve ekranda bırak.
- * KURAL: A başlatıcısını koru. Hazır parçaları yalnızca taşı.
- * Blok ekleme, silme, çoğaltma veya hazır değerleri değiştirme.
- * DENEME: Üç kalp ve bir onay say. A ile yeniden başlatıp tekrar say.
+ * HİKÂYE: PİKO arkadaşına üç kalple selam verecek.
+ * HEDEF: A’ya bir kez basıp bırak. Ekranda bir kalp üç kez yanıp sönsün.
+ * PİKO selamını bitirince ekranda bir onay işareti kalsın.
+ * KURAL: Kalp her söndüğünde ekran 400 ms boş kalsın.
+ * A düğmesinin başlığını yerinde bırak. Yalnızca hazır blokları taşı.
+ * Blok ekleme, silme veya kopyalama. Değerleri değiştirme.
+ * DENEME: Onay işareti görünene kadar kaç kalp saydın?
+ * A’ya tekrar bastığında selam baştan başlıyor mu?
  *
  * TASK 1 — THREE HEARTS, ONE GREETING
- * STORY: PIKO wants to send three hearts to a friend and finish the message.
- * GOAL: Briefly press and release A. Make a heart blink three times.
- * After each heart, clear the display and leave it blank for 400 ms.
- * After the third heart, show one check mark and leave it on the display.
- * RULE: Keep the A button trigger. Only move the supplied pieces.
- * Do not add, delete, duplicate blocks, or change supplied values.
- * TEST: Count three hearts and one check mark. Restart with A and count again.
+ * STORY: PIKO wants to say hello to a friend with three hearts.
+ * GOAL: Press and release A once. A heart should blink three times.
+ * When PIKO finishes the greeting, a check mark should stay on the screen.
+ * RULE: Each time the heart disappears, leave the screen blank for 400 ms.
+ * Keep the A button event in place. Only move the supplied blocks.
+ * Do not add, remove or copy blocks or change their values.
+ * TEST: How many hearts did you count before the check mark appeared?
+ * Does the greeting start again when you press A a second time?
  */
 
 ```

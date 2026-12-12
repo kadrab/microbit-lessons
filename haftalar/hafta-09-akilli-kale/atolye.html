@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PİKO’nun Akıllı Gol Makinesi · PIKO’s Smart Goal Counter</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display:none !important; }
+    :root { --ink:#102f32; --pine:#006751; --cream:#f9f7ed; --line:#bed1c9; --sun:#ffdb62; }
+    body { margin:0; background:var(--cream); color:var(--ink); font:17px/1.53 system-ui,sans-serif; }
+    html[lang=tr] [lang=en], html[lang=en] [lang=tr] { display:none; }
+    main { width:min(1140px,94%); margin:auto; padding:18px 0 42px; }
+    header, nav, .actions, .steps { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    header { justify-content:space-between; border-bottom:2px solid var(--pine); padding-bottom:12px; }
+    header strong { color:var(--pine); letter-spacing:.08em; font-size:.86rem; }
+    h1,h2,h3,p { margin:0 0 12px; }
+    h1 { font-size:clamp(2.2rem,5.4vw,4.6rem); line-height:1.03; letter-spacing:-.045em; }
+    h2 { font-size:clamp(1.55rem,3vw,2.2rem); line-height:1.13; letter-spacing:-.03em; }
+    h3 { font-size:1.15rem; }
+    a { color:var(--pine); text-underline-offset:.18em; }
+    button,nav a { display:inline-block; font:inherit; font-weight:650; text-decoration:none; background:white;
+      color:var(--ink); cursor:pointer; border:1.5px solid var(--line); border-radius:10px; padding:9px 15px; }
+    button:hover,nav a:hover,button[aria-pressed=true] { color:white; background:var(--pine); border-color:var(--pine); }
+    button:focus-visible, a:focus-visible { outline:4px solid #ce6702; outline-offset:3px; }
+    .hero, .bench { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(20px,4vw,52px); }
+    .hero { padding:26px 0; }
+    .hero p { max-width:32em; font-size:1.12em; }
+    img { display:block; width:100%; height:auto; border-radius:14px; }
+    .bench { padding:26px 0; border-top:1px solid var(--line); grid-template-columns:1.35fr 1fr; }
+    .hint { padding:15px 20px; border-left:5px solid #b56a09; background:#fbebc4; margin:0 0 24px; }
+    .quiz { padding:20px; border:1.5px solid var(--line); border-radius:14px; margin-bottom:28px; background:#e5efe7; }
+    .quiz p:last-child { margin:12px 0 0; min-height:1.6em; font-weight:650; }
+    ol,ul { padding-left:1.3em; }
+    li { margin-bottom:.6rem; }
+    .lab { padding:clamp(16px,3.5vw,40px); border-radius:20px; background:#0d3e38; color:white; }
+    .lab h2 { color:var(--sun); }
+    .lab .actions { margin:18px 0; }
+    .lab button { color:var(--ink); background:#f4f8ed; border:2px solid transparent; }
+    .lab button:first-child { background:var(--sun); }
+    .lab button:hover { border-color:#62d8cc; }
+    .lab button:disabled { opacity:.55; cursor:default; }
+    .lab button:focus-visible { outline-color:var(--sun); }
+    .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0; }
+    .steps div { background:#195449; padding:15px; border-radius:12px; height:100%; }
+    .steps strong { display:block; font-size:clamp(1.6rem,4.5vw,3rem); font-variant-numeric:tabular-nums; }
+    .steps small { color:#e4f2e8; font-weight:550; }
+    .reading { font-weight:700; color:#ffebad; min-height:1.6em; }
+    .history { font-variant-numeric:tabular-nums; padding-top:12px; border-top:1px solid #648478; }
+    details { margin-top:22px; }
+    summary { cursor:pointer; font-size:1.08rem; font-weight:bold; padding:8px 0; }
+    .finish { padding:24px 0; }
+    footer { font-size:.95rem; border-top:1px solid var(--line); padding-top:16px; }
+    @media(max-width:760px) {
+      .hero, .bench { grid-template-columns:1fr; gap:14px; }
+      .steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      main { width:92%; }
+      header strong { letter-spacing:0; }
+      .lab button { padding:8px 10px; }
+    }
+    @media print {
+      main { width:100%; }
+      header .actions, nav, .lab .actions { display:none; }
+      body { font-size:10pt; background:white; }
+      .hero, .bench, .lab, details { break-inside:avoid; }
+      .hero, .bench { grid-template-columns:1fr 1fr; }
+      .lab, .lab *, .steps div { color:var(--ink)!important; background:white; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <strong lang="tr">MICRO:BIT • 9. HAFTA</strong><strong lang="en">MICRO:BIT • WEEK 9</strong>
+    <div class="actions">
+      <button data-language="tr" aria-pressed="true">Türkçe</button>
+      <button data-language="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+  <div class="hero">
+    <div>
+      <div lang="tr">
+        <h1>PİKO’nun Akıllı Gol Makinesi</h1>
+        <p>Kalede bir top var. PİKO beş kez bakınca beş gol yazıyor. Hakeme aynı topu tanımayı öğretebilir misiniz?</p>
+        <nav><a href="#pins">Kabloları izle</a><a href="#lab">Hakemi dene</a></nav>
+      </div>
+      <div lang="en">
+        <h1>PIKO’s Smart Goal Counter</h1>
+        <p>One ball sits in the goal. PIKO looks five times and awards five goals. Can you teach the referee to recognise the same ball?</p>
+        <nav><a href="#pins">Trace the leads</a><a href="#lab">Try the referee</a></nav>
+      </div>
+    </div>
+    <a href="gorseller/03-karton-kale.png"><img src="gorseller/03-karton-kale.png" alt="Karton kale ve ışık yolu / Cardboard goal and light path"></a>
+  </div>
+  <aside class="hint">
+    <div lang="tr"><b>Önce masayı hazırla.</b> Yetişkin önce karttaki eski bağlantıları güç kesikken söksün. Düzeltilmiş 01’i USB ile yükleyin. Kablo takıp çıkarırken USB’yi ayırın. 3V ile GND birbirine değmesin. Kabloları aşağıdaki çizimlerden takip edin. Resimlere dokunarak büyütebilirsiniz.</div>
+    <div lang="en"><b>Set up first.</b> Have an adult disconnect the old circuit with power off. Load your corrected 01 over USB. Unplug USB before changing leads. Keep 3V and GND apart. Follow the wiring diagrams below. Open any image for a closer look.</div>
+  </aside>
+  <section id="pins" class="bench">
+    <a href="gorseller/01-isik-sensoru.png"><img src="gorseller/01-isik-sensoru.png" alt="P2 ışık sensörü bağlantısı / P2 light sensor wiring"></a>
+    <div lang="tr">
+      <h2>01 · Işığın izinde</h2>
+      <p>Biriniz 3V kablosunu, diğeri GND dönüş yolunu izlesin. Sensörün güneş işaretli ucundan çıkan sinyal hangi pine gidiyor?</p>
+      <p><b>A</b> ile boş kaleyi ölçün. Kartonla ışığı kesin. Önce <b>B</b> ile eski sayıyı, sonra <b>A</b> ile yeni sayıyı görün.</p>
+      <p>Feneri ve sensörü topun ortasıyla aynı yüksekliğe getirin. Gölgedeki sayı boş değerin yarısından küçük olana kadar hizalayın.</p>
+    </div>
+    <div lang="en">
+      <h2>01 · Follow the light</h2>
+      <p>One partner traces 3V, the other traces the GND return. Which pin receives the signal from the sun pad?</p>
+      <p>Press <b>A</b> for a clear reading. Cover the beam with card. Try <b>B</b> for the previous number, then <b>A</b> for a new one.</p>
+      <p>Align the torch and sensor at the height of the ball’s centre. Adjust them until the shadow reading is below half the clear reading.</p>
+    </div>
+  </section>
+  <section class="bench">
+    <a href="gorseller/02-hoparlor.png"><img src="gorseller/02-hoparlor.png" alt="Altı klips ve hoparlör / Six leads and speaker"></a>
+    <div lang="tr">
+      <h2>02 · Düdüğün yolu</h2>
+      <p>Hoparlörün üç kablosunu bulun. Sensör kartının ikinci 3V ve GND uçları hoparlöre güç verir. <b>P0 → IN</b> kablosu ses sinyalini taşır.</p>
+      <p>02’yi kale boşken başlatın. <b>A</b> ile gölgeyi sınayın. <b>B</b> ile bir bip dinleyin. Şimdi rollerinizi değiştirin ve sinyalin gittiği yönü parmağınızla gösterin.</p>
+    </div>
+    <div lang="en">
+      <h2>02 · Follow the whistle</h2>
+      <p>Find the three speaker leads. The sensor board’s second 3V and GND pair powers the speaker. <b>P0 → IN</b> carries the audio signal.</p>
+      <p>Start 02 with a clear goal. Press <b>A</b> to check the shadow. Press <b>B</b> for one beep. Now swap roles and trace the signal direction with your finger.</p>
+    </div>
+  </section>
+  <section class="quiz">
+    <h2 lang="tr">Kabloyu bul</h2><h2 lang="en">Find the lead</h2>
+    <p id="prompt"></p>
+    <div class="actions">
+      <button data-pin="P0">P0</button><button data-pin="3V">3V</button>
+      <button data-pin="P2">P2</button><button data-pin="GND">GND</button>
+      <button id="next" hidden><span lang="tr">Sonraki soru</span><span lang="en">Next question</span></button>
+      <button id="again" hidden><span lang="tr">Rol değiştir</span><span lang="en">Swap roles</span></button>
+    </div>
+    <p id="answer" aria-live="polite"></p>
+  </section>
+  <section id="lab" class="lab">
+    <div lang="tr">
+      <h2>03–05 · Bir top, kaç gol?</h2>
+      <p>Bu alıştırmada boş kale 40. Her tıklama tek bir ölçüm. Önce <b>40 → 8 → 8 → 40 → 8</b> sırasını deneyin. İkinci 8’den önce gol sayısını tahmin edin. P0 kutusu hoparlörün komutunu gösterir.</p>
+    </div>
+    <div lang="en">
+      <h2>03–05 · One ball, how many goals?</h2>
+      <p>Here the clear reading is 40. Each tap takes one sample. Try <b>40 → 8 → 8 → 40 → 8</b>. Predict the score before the second 8. The P0 box shows the speaker command.</p>
+    </div>
+    <div class="actions">
+      <button data-reading="8"><span lang="tr">8 · Gölge</span><span lang="en">8 · Shadow</span></button>
+      <button data-reading="20">20</button>
+      <button data-reading="29">29</button>
+      <button data-reading="30">30</button>
+      <button data-reading="40"><span lang="tr">40 · Boş</span><span lang="en">40 · Clear</span></button>
+      <button id="restart"><span lang="tr">Yeni maç</span><span lang="en">New match</span></button>
+    </div>
+    <div class="steps">
+      <div><small><span lang="tr">P2 · Ölçüm</span><span lang="en">P2 · Reading</span></small><strong id="p2">40</strong></div>
+      <div><small>topVar</small><strong id="ball">0</strong></div>
+      <div><small><span lang="tr">Skor</span><span lang="en">Score</span></small><strong id="score">0</strong></div>
+      <div><small><span lang="tr">P0 · Komut</span><span lang="en">P0 · Command</span></small><strong id="p0">—</strong></div>
+    </div>
+    <p class="reading" aria-live="polite" id="feedback"></p>
+    <div class="history">
+      <b lang="tr">Karanlık ölçüm sayısı</b><b lang="en">Dark readings</b> · <span id="dark">0</span>
+      <p><span lang="tr">Son 8 ölçüm</span><span lang="en">Last 8 readings</span> · <span id="trail">—</span></p>
+    </div>
+    <div lang="tr">İkinci deney için yeni maç başlatın. 8 → 29 → 8 ile 8 → 30 → 8 neden farklı sonuç verir? 20 tam sınırda. Denemeden önce tahmin edin.</div>
+    <div lang="en">Start a new match. Why do 8 → 29 → 8 and 8 → 30 → 8 give different results? What about exactly 20? Predict before trying.</div>
+  </section>
+  <details>
+    <summary><span lang="tr">Tahmininizi tamamladınız mı? Sinyal yolunu açın.</span><span lang="en">Finished predicting? Reveal the signal path.</span></summary>
+    <a href="gorseller/04-sinyal-akisi.png"><img src="gorseller/04-sinyal-akisi.png" alt="P2, topVar, skor ve P0 / P2, topVar, score and P0" loading="lazy"></a>
+  </details>
+  <section class="finish">
+    <div lang="tr">
+      <h2>05–06 · Maç ve rövanş</h2>
+      <p>05’te kartı kale boşken başlatın. Her golde bir bip duymalısınız. Topu çekip kaleyi bir an boş bırakın. Üçüncü golde kupa gelir. 06’yı kendiniz kurun. B ile son skoru gösterip kupayı geri getirin. Kale boşken A ile rövanş başlatın.</p>
+      <p><b>Bir sonraki maça hazırlık</b> · İkinci bir kart skoru uzaktan gösterecek. Bu kartın ışık sensörüne, 3V kablosuna ve skor bilgisine ihtiyacı var mı? Hangisini radyo taşıyabilir?</p>
+    </div>
+    <div lang="en">
+      <h2>05–06 · Match and rematch</h2>
+      <p>In 05, power up with the goal clear. Expect one beep per goal. Remove the ball and leave the goal clear for a moment. The cup appears after three goals. Build 06 yourself. B shows the score and restores the cup. Press A with the goal clear for a rematch.</p>
+      <p><b>Next match</b> · A second board will display the score at a distance. Does that board need a light sensor, a 3V lead from the first board or the score? Which can radio carry?</p>
+    </div>
+  </section>
+  <footer>
+    <div lang="tr">ZIP’i çıkarın. Numaralı .js dosyasını metin düzenleyicide açın. Tamamını <a href="https://makecode.microbit.org/?lang=tr">MakeCode</a> içinde yeni projenin JavaScript alanına yapıştırın. Bloklar’a geçin. İlk beş görevde yalnızca hazır blokları taşıyın. Altıncıda karttaki görevi sıfırdan kurun.</div>
+    <div lang="en">Extract the ZIP. Open the numbered .js file in a text editor. Paste its entire contents into the JavaScript view of a new <a href="https://makecode.microbit.org/?lang=en">MakeCode</a> project. Switch to Blocks. In the first five tasks move only the supplied pieces. Build the sixth from its card.</div>
+  </footer>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const readings = document.querySelectorAll('[data-reading]');
+  const languages = document.querySelectorAll('[data-language]');
+  const messages = {
+    ready: ['Kale boş. İlk ölçümü seçin.', 'Goal clear. Pick the first reading.'],
+    clear: ['Işık geri geldi. PİKO yeni bir gole hazır.', 'Light is back. PIKO is ready for a new goal.'],
+    keep: ['İki sınır arasındayız. PİKO son durumu korudu.', 'Between the boundaries. PIKO kept the last state.'],
+    same: ['Aynı top hâlâ burada. Skor değişmedi.', 'The same ball is still there. The score stays put.'],
+    goal: ['Yeni gol! P0 bir bip gönderdi.', 'New goal! P0 sent one beep.'],
+    cup: ['Üçüncü gol, son bip ve kupa! Yeni maç için sıfırlayın.', 'Third goal, final beep and the cup! Reset for a new match.']
+  };
+  const quiz = [
+    ['3V', 'Sensörün 3V ucuna hangi halkadan enerji gelir?', 'Which ring supplies the sensor board’s 3V pad?'],
+    ['GND', 'Akımın dönüş yolu ve ölçümün ortak sıfırı hangisi?', 'Which ring is the return path and common zero for measurements?'],
+    ['P2', 'Güneşin altındaki parça gölgede kaldı. micro:bit hangi girişi okur?', 'The light sensor is in shadow. Which input does the micro:bit read?'],
+    ['P0', 'Skor doğru ama düdük sessiz. Hoparlörün IN kablosu hangi çıkışa gider?', 'The score works but the whistle is silent. Which output connects to speaker IN?']
+  ];
+  const pinHints = {
+    '3V':['3V kartlara güç verir.', '3V supplies power to the boards.'],
+    GND:['GND ortak dönüş yoludur.', 'GND is the shared return path.'],
+    P2:['P2 ışık sinyalini alır.', 'P2 receives the light signal.'],
+    P0:['P0 hoparlöre ses sinyali gönderir.', 'P0 sends the sound signal to the speaker.']
+  };
+  const pins = document.querySelectorAll('[data-pin]');
+  let currentQuestion = 0;
+  let guess = '';
+  function showQuestion() {
+    const index = document.documentElement.lang === 'tr' ? 0 : 1;
+    const item = quiz[currentQuestion];
+    const last = currentQuestion === quiz.length - 1;
+    const correct = guess === item[0];
+    get('prompt').textContent = (currentQuestion + 1) + ' / ' + quiz.length + ' · ' + item[index + 1];
+    const reply = correct ? ['Doğru! ', 'Correct! '] : ['Tekrar dene. ', 'Try again. '];
+    get('answer').textContent = guess ? reply[index] + pinHints[guess][index] : '';
+    get('next').hidden = !correct || last;
+    get('again').hidden = !correct || !last;
+    for (const button of pins) button.disabled = correct;
+  }
+  for (const button of pins) button.onclick = () => {
+    guess = button.dataset.pin;
+    showQuestion();
+  };
+  function openQuestion(number) {
+    currentQuestion = number;
+    guess = '';
+    showQuestion();
+    pins[0].focus();
+  }
+  get('next').onclick = () => openQuestion(currentQuestion + 1);
+  get('again').onclick = () => openQuestion(0);
+  let isBlocked, score, dark, trail, message;
+  function render() {
+    const tr = document.documentElement.lang === 'tr';
+    get('feedback').textContent = messages[message][tr ? 0 : 1];
+    get('p2').textContent = trail.at(-1) ?? 40;
+    get('ball').textContent = Number(isBlocked);
+    get('score').textContent = score === 3 ? '3 🏆' : score;
+    get('p0').textContent = ['goal','cup'].includes(message) ? (tr ? 'BİP' : 'BEEP') : '—';
+    get('dark').textContent = dark;
+    get('trail').textContent = trail.join(' → ') || '—';
+    for (const button of readings) button.disabled = score === 3;
+  }
+  function start() {
+    isBlocked = false;
+    score = 0;
+    dark = 0;
+    trail = [];
+    message = 'ready';
+    render();
+  }
+  function sample(value) {
+    if (score === 3) return;
+    trail = [...trail, value].slice(-8);
+    if (value < 20) {
+      dark++;
+      if (isBlocked) {
+        message = 'same';
+      } else {
+        isBlocked = true;
+        score++;
+        message = score === 3 ? 'cup' : 'goal';
+      }
+    } else if (value >= 30) {
+      isBlocked = false;
+      message = 'clear';
+    } else {
+      message = 'keep';
+    }
+    render();
+  }
+  function language(code) {
+    document.documentElement.lang = code;
+    for (const button of languages) {
+      button.setAttribute('aria-pressed', String(button.dataset.language === code));
+    }
+    showQuestion();
+    render();
+  }
+  for (const button of languages) button.onclick = () => language(button.dataset.language);
+  for (const button of readings) button.onclick = () => sample(Number(button.dataset.reading));
+  get('restart').onclick = start;
+  start();
+  language(location.hash === '#en' ? 'en' : 'tr');
+</script>
+</body>
+</html>
